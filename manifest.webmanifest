@@ -1,0 +1,15 @@
+{
+  "name": "還元率比較",
+  "short_name": "還元率比較",
+  "description": "お店ごとに、手持ちのカードやスマホ決済で一番ポイント還元が多い払い方を調べるアプリ",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffe3dc",
+  "theme_color": "#0d7680",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
