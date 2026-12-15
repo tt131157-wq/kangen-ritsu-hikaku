@@ -59,7 +59,6 @@ details.addmore summary{cursor:pointer;font-weight:700;min-height:44px;display:f
 .ph h2{margin:0;flex:1 1 auto}
 .fav{border:2px solid var(--claret);color:var(--claret);background:none;border-radius:99px;padding:6px 14px;font:inherit;font-size:14px;min-height:44px;cursor:pointer}
 .fav[aria-pressed=true]{background:var(--claret);color:#fff}
-.datebox{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);margin-top:8px}
 .dock{max-width:880px;margin:0 auto;padding:0 10px 10px}
 .dock[hidden]{display:none}
 .dk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;background:var(--band);color:var(--bandink);border-radius:14px;padding:10px 14px}
@@ -553,12 +552,12 @@ function renderStores(){
 function renderResult(){
  const s=STORES.find(x=>x.id===st.sel);cur=s;
  if(!s){$('top').innerHTML='';$('result').innerHTML='';return}
- const o=own(),all=rank(s,day,o),mine=all.filter(x=>x.owned),max=all[0]?all[0].r:1;
+ day=today();const o=own(),all=rank(s,day,o),mine=all.filter(x=>x.owned),max=all[0]?all[0].r:1;
  const b=mine[0],top=all[0];
  const better=b?all.filter(x=>!x.owned&&x.r>b.r+1e-9).slice(0,3):[];
  const camps=C.filter(c=>(c.stores==='all'||c.stores.includes(s.id))&&inRange(day,c.from,c.to)&&(!c.ways||c.ways.some(id=>calc(W.find(w=>w.id===id),s,day,false))));
  const wn=x=>esc(x.w.name)+(x.w.how?'（'+esc(x.w.how)+'）':'');
- const dayLbl=day===today()?'今日':md(day)+'に';
+ const dayLbl='今日';
  const missOf=x=>esc(x.w.req.filter(r=>!o.has(r)).map(insName).join('と'));
  let t=`<div class="dk"><div class="sn"><b>${esc(s.name)}</b>・${dayLbl}払う場合</div>`;
  if(b){
@@ -572,7 +571,6 @@ function renderResult(){
  $('top').innerHTML=t+'</div>';
  const sec=(id,title,body)=>`<details class="sub" id="${id}"><summary>${title}</summary>${body}</details>`;
  let h=`<div class="panel"><div class="ph"><h2>${esc(s.name)}</h2><button class="fav" id="favb" aria-pressed="${s.id in st.fav}">${s.id in st.fav?'よく行く（登録済み）':'よく行くに入れる'}</button></div>`;
- h+=`<div class="datebox"><label for="day">払う日を変える</label><input type="date" id="day" value="${day}"></div>`;
  if(STORE_NOTE[s.id])h+=`<p class="note">${esc(STORE_NOTE[s.id])}</p>`+((SX[s.id]||{}).src?srcLine(SX[s.id].src):'');
  const bl=blocked(s,day,o);
  if(bl.length)h+=`<p class="note ngl">このお店で使えない手持ち：${esc([...new Set(bl.map(w=>w.name))].join('、'))}</p>`;
@@ -655,7 +653,6 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
  const t=e.target;
- if(t.id==='day'&&t.value){day=t.value;renderResult()}
  if(t.dataset.own){st.own=t.checked?[...new Set([...st.own,t.dataset.own])]:st.own.filter(x=>x!==t.dataset.own);save()}
  if(t.dataset.fv){const id=t.dataset.fv;if(t.checked)st.fav[id]=st.fav[id]||5000;else delete st.fav[id];save();const op=document.querySelector('details.addmore')?.open;renderAdd();if(op)document.querySelector('details.addmore').open=true}
 });
