@@ -342,9 +342,11 @@ const S={
  kabu:['かぶたん ポイント還元率の高いクレジットカード','https://kabutan.jp/hikaku/credit_point/','2026年12月1日'],
  amzmc:['三井住友カード Amazon Mastercard','https://www.smbc-card.com/nyukai/affiliate/amazon/index.jsp','ページに日付なし'],
  epos:['soico エポスカードのポイント還元率','https://www.soico.jp/no1/news/creditcard/38890','2026年7月'],
- orico:['ダイヤモンド・ザイ Orico Card THE POINT','https://diamond.jp/zai/articles/-/86282','2022年3月29日'],
+ orico:['matsunosuke Orico Card THE POINT','https://matsunosuke.jp/orico-card-the-point/','2026年12月16日'],
  meru:['メルカリ公式 メルカリでのお買い物の還元率','https://help.jp.mercari.com/guide/articles/1868/','ページに日付なし'],
  debit:['matsunosuke おすすめのデビットカード','https://matsunosuke.jp/recommended-debit-card/','2026年12月7日'],
+ rpay26:['pricey 楽天ペイの還元率','https://www.pricey.jp/web/articles/7079','2026年5月以降の内容'],
+ ppw:['DXマガジン PayPayの日用品キャンペーン','https://dxmagazine.jp/news/20261212948541/','2026年12月12日'],
  rpay25:['BCN 楽天ペイの還元の変更','https://www.bcnretail.com/market/detail/20250516_517806.html','2025年5月16日']
 };
 const INS=[
@@ -409,7 +411,7 @@ const W=[
  {id:'aeoncard',req:['aeoncard'],name:'イオンカード',how:'カード',base:.5,days:{store:'aeon',d:[20,30],r:5.5,note:'毎月20日・30日は5%引き（お客さま感謝デー）'},src:'aeon',check:true,checkWhy:'ふだんの還元率0.5%は確かめていません'},
  {id:'paypay',req:['paypay'],name:'PayPay',how:'残高払い',base:.5,at:{yahoo:3},srcAt:{yahoo:'yahoo'},note:'月30回・10万円以上の利用で+0.5%',src:'pp',qr:true},
  {id:'paypay_cr',req:['paypay','ppcard'],name:'PayPay',how:'PayPayカードで払う（PayPayクレジット）',base:1,at:{yahoo:4},srcAt:{yahoo:'yahoo'},note:'月30回・10万円以上の利用で+0.5%',src:'pp',qr:true},
- {id:'rpay',req:['rpay'],name:'楽天ペイ',how:'楽天キャッシュ払い',base:1.5,note:'楽天ペイアプリで楽天ポイントカードを見せて、前の月の15日までの1か月に2回以上ポイントをためた場合の率です。チャージの方法で率は変わりません',src:'rpay25',check:true,checkWhy:'2025年5月の記事で確かめた率です',qr:true},
+ {id:'rpay',req:['rpay'],name:'楽天ペイ',how:'楽天ペイ残高払い（旧・楽天キャッシュ）',base:1.5,note:'楽天ペイアプリの楽天ポイントカードを、前々月16日から前月15日までに2回以上見せた場合の率です。条件を満たさないと1%。チャージの方法で率は変わりません',src:'rpay26',qr:true},
  {id:'dpay',req:['dpay'],name:'d払い',how:'残高払い',base:.5,src:'dp',qr:true},
  {id:'dpay_d',req:['dpay','dcard'],name:'d払い',how:'dカードで払う',base:1,src:'dp',qr:true},
  {id:'aupay',req:['aupay'],name:'au PAY',how:'残高払い',base:.5,src:'au',qr:true},
@@ -422,7 +424,7 @@ const W=[
  {id:'amazonmc',req:['amazonmc'],name:'Amazon Mastercard',how:'カード',base:1,touch:true,at:{amazon:1.5,seven:7,famima:1.5,lawson:1.5},atNote:{amazon:'プライム会員なら2%',seven:'7%はApple PayのMastercardタッチ決済だけです。Google Payやカードは1.5%。たばこは対象外'},src:'amzmc'},
  {id:'epos',req:['epos'],name:'エポスカード',how:'カード',base:.5,src:'epos'},
  {id:'view',req:['view'],name:'ビューカード',how:'カード',base:.5,note:'JRE POINTの加盟店では、カードを見せると別に1%たまります',src:'jre'},
- {id:'orico',req:['orico'],name:'Orico Card THE POINT',how:'カード',base:1,src:'orico',check:true,checkWhy:'2022年の記事しか確かめられていません'},
+ {id:'orico',req:['orico'],name:'Orico Card THE POINT',how:'カード',base:1,src:'orico'},
  {id:'merucard',req:['merucard'],name:'メルカード',how:'カード',base:0,only:['mercari'],at:{mercari:1.1},atNote:{mercari:'1.1%は一番低い場合です。使った回数と金額で最大4%まで上がります'},note:'メルカリ以外での利用は還元の対象外です',src:'meru'},
  {id:'rbdebit',req:['rbdebit'],name:'楽天銀行デビットカード',how:'デビット',base:1,note:'電子マネーへのチャージはポイントの対象外',src:'debit'},
  {id:'sonywallet',req:['sonywallet'],name:'Sony Bank WALLET',how:'デビット',base:.5,note:'現金で戻ります。条件で最大2%',src:'debit'},
@@ -441,7 +443,7 @@ const CH=[
  {from:'aucard',to:'aupay',r:1,how:'au PAY残高にチャージ',note:'ゴールドカードのチャージ分は月1000ポイントまで',src:'aupay_o'},
  {from:'recruit',cap:{pool:'recruit_chg',yen:30000,label:'リクルートカードの電子マネーへのチャージは合わせて月3万円まで'},to:'aupay',r:1.2,how:'au PAY残高にチャージ',src:'payroute',check:true,checkWhy:'日付のない記事でしか確かめていません'},
  {from:'aeoncard',to:'waon',r:.5,how:'WAONにオートチャージ',note:'イオンカードセレクトのオートチャージの場合。モバイルWAONなど一部は対象外',src:'waon7102',check:true,checkWhy:'イオンカードセレクト以外での扱いは確かめていません'},
- {from:'rcard',to:'rpay',r:0,mid:'楽天キャッシュ',how:'楽天キャッシュにチャージ',note:'楽天ペイの1.5%はチャージの方法に関係なくつきます。チャージ自体のポイントは記事に書かれていません',src:'rpay25'},
+ {from:'rcard',to:'rpay',r:0,mid:'楽天ペイ残高',how:'楽天ペイ残高にチャージ',note:'楽天ペイの1.5%はチャージの方法に関係なくつきます。チャージ自体のポイントは記事に書かれていません',src:'rpay25'},
  {from:'jcbw',to:'suica',r:0,how:'モバイルSuicaにチャージ',note:'チャージはポイントの対象外',src:'chg_d'},
  {from:'smbc',to:'suica',r:0,how:'モバイルSuicaにチャージ',note:'チャージはポイントの対象外',src:'chg_d'},
  {from:'mufg',to:'suica',r:0,how:'モバイルSuicaにチャージ',note:'チャージはポイントの対象外',src:'chg_d'},
@@ -452,14 +454,14 @@ W.forEach(w=>w.kind=w.qr?'qr':(['waon','suica','nanaco','edy'].includes(w.id)?'e
 const ALLDRUG=['matsukiyo','welcia','tsuruha','sugi'];
 const C=[
  {ways:['rpay'],stores:['sushiro'],from:'2026-12-15',to:'2026-12-23',add:5,label:'楽天ペイ スシローで最大5%',cond:'1回2000円以上。上限は1回200ポイント、期間で250ポイント。エントリーは12月8日から。',entry:true,src:'rkc'},
- {ways:['aupay'],stores:['sugi'],from:'2026-12-01',to:'2026-12-16',add:3,label:'au PAY スギ薬局のクーポンで3%引き',cond:'1回3000円以上。値引きの上限は100円。アプリでクーポンを先に取っておく。',entry:true,src:'auc'},
- {ways:['aupay'],stores:['sugi'],from:'2026-12-17',to:'2026-12-17',label:'au PAY スギ薬局で最大50%引き（12月17日だけ）',cond:'1回500円以上。値引きの上限は300円。クーポンを先に取っておく。',src:'auc'},
  {ways:['paypay','paypay_cr'],stores:'all',from:'2026-11-20',to:'2026-12-27',label:'超PayPay祭のスクラッチくじ',cond:'200円以上の支払いで、抽選で最大100%戻ります。上限は1回10万ポイント。',src:'ppc'},
  {ways:['paypay','paypay_cr'],stores:ALLDRUG,from:'2026-12-01',to:'2026-12-31',label:'PayPay メーカー商品の上乗せ',cond:'サンスターや大鵬薬品などの対象商品で最大10〜20%。お店と商品によって条件が違います。',src:'ppc'},
  {ways:['rpay'],stores:'all',from:'2026-12-01',to:'2027-01-05',label:'楽天ペイ 5と0のつく日の全額還元くじ',cond:'5・10・15・20・25・30日に合計100円以上。抽選で各日100名。',entry:true,src:'rkc'},
  {ways:['dpay','dpay_d'],stores:['lawson'],from:'2026-12-01',to:'2026-12-31',label:'ローソンのdポイント抽選',cond:'200円（税抜）以上でdポイントをためると抽選。d払いだと当たりやすくなります。',entry:true,src:'dpc'},
  {ways:['dpay','dpay_d'],stores:['sugi'],from:'2026-12-01',to:'2026-12-31',label:'d払い P&G商品で最大+30%',cond:'3000円以上。上限1200ポイント。',entry:true,src:'dpc'},
- {ways:['dpay','dpay_d'],stores:['matsukiyo','welcia','tsuruha','sugi'],from:'2026-12-01',to:'2026-12-31',label:'d払い 花王商品で最大+10%',cond:'2000円以上。dポイントコースの上限3000ポイント。',src:'dpc'},
+ {ways:['paypay','paypay_cr'],stores:['tsuruha','welcia'],from:'2026-12-01',to:'2027-01-31',label:'PayPay 旭化成の日用品で最大20%',cond:'サランラップやジップロックなどの対象商品を1回500円以上。上限は期間で1000ポイント。対象外の店もあります。',src:'ppw'},
+ {ways:['dpay','dpay_d'],stores:['mos'],from:'2026-12-01',to:'2026-12-31',label:'モスバーガーのdポイント抽選',cond:'dポイントをためると抽選で最大1000倍（はずれでも2ポイント）。1人1回。',entry:true,src:'dpc'},
+ {ways:['dpay','dpay_d'],stores:['matsukiyo','welcia','tsuruha','sugi','sundrug'],from:'2026-12-01',to:'2026-12-31',label:'d払い 花王商品で最大+10%',cond:'2000円以上。dポイントコースの上限3000ポイント。',src:'dpc'},
  {ways:null,stores:['gusto','bamiyan'],from:'2026-12-01',to:'2027-01-11',label:'すかいらーく dポイントカード提示で2倍',cond:'払い方とは別に、dポイントカードを見せるだけで対象。上限300ポイント。',entry:true,src:'dpc'}
 ];
 const FOOD=['バーガー・軽食','どんぶり・カレー','和食・定食','寿司','麺類','中華','洋食・ファミレス','焼肉・居酒屋','ピザ','カフェ・スイーツ'];
